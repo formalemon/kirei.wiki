@@ -80,7 +80,7 @@ kirei-ctl profile                   # the platform profile and the choices
 kirei-ctl profile set performance | next
 ```
 
-Switching profiles needs the polkit rule in `contrib/` (see [[Installing]]).
+Switching profiles needs the udev rule in `config/system/udev/` (see [[Installing]]).
 The *performance* profile turns on *rich* motion when `[motion] style =
 "auto"`.
 

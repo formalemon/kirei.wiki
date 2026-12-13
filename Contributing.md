@@ -24,6 +24,17 @@ cargo clippy --workspace --all-features --tests
 
 `kirei-ui`'s own tests need `--all-features` (they use its PNG support).
 
+The same two run on GitHub for every push and pull request (the **test**
+workflow), in an Arch container with the fonts the snapshots were drawn
+with: Adwaita and Symbols Nerd Font from pacman, and JetBrains Mono and
+Noto Color Emoji fetched with the pins in `config/install`. If a snapshot
+differs there, the run keeps the new pictures and their diffs as an
+artifact called *snapshots*. A second job builds the release tarball and
+checks every part answers through its link.
+
+Tests that read the clock must hold at any hour in any timezone: the
+runner is on UTC.
+
 ### Looking at what you drew
 
 Most parts can render themselves offscreen in tests. Set `KIREI_PREVIEW`
@@ -73,7 +84,10 @@ request, with a screenshot or a short recording for anything visible.
 ## Releases
 
 Bump `version` in the workspace `Cargo.toml`, then push a tag `vX.Y.Z`
-that matches it. The release workflow builds everything (and the boot
-menu) on the oldest Ubuntu runner, so the binaries run on any newer glibc,
-and publishes a tarball with its checksum and notes listing the commits
+that matches it. The release workflow runs the tests first, then builds
+`kirei` and the boot menu on the oldest Ubuntu runner, so the binaries run
+on any newer glibc. `.github/pack` makes the tarball (`bin/kirei`, a
+`bin/kirei-<part>` link for every part, `kirei-boot.efi`, the README, the
+licence and the example config) and checks each part answers before
+anything is published, with a checksum and notes listing the commits
 since the last tag.

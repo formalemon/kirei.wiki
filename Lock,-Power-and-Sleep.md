@@ -19,8 +19,8 @@ While locked:
   input brings them back
 - the machine can suspend after `suspend_after` seconds
 - the machine is held in its **low-power profile** (`power_saver`), and
-  the previous one put back on unlock. This needs the polkit rule in
-  `contrib/`.
+  the previous one put back on unlock. This needs the udev rule in
+  `config/system/udev/`.
 
 ### Locking by itself
 
@@ -76,7 +76,10 @@ lock_command = ["kirei-lock"]
 
 ## Battery
 
-The bar shows the level. Notifications warn at 10 % and again at 5 % with
+The bar shows the level. To spare the battery, charging can stop at 80 %
+on laptops whose firmware offers a charge limit:
+`config/system/udev/80-kirei-battery-limit.rules` (step 8 of
+`config/system/README.md`). The bar then shows it as held, not charging. Notifications warn at 10 % and again at 5 % with
 *Sleep now*, and take the warnings back when power comes.
 `kirei-ctl power` shows the battery, profile, temperature, fans and
 brightness.

@@ -23,8 +23,8 @@ It builds from source in one step.
 Everything kirei talks to (`/sys`, iwd, BlueZ, logind, PipeWire) it talks
 to directly, over its own sockets and D-Bus, so there are no helper CLIs to
 install. Power profiles are the firmware's own (`/sys/firmware/acpi/platform_profile`).
-Switching them, and mounting internal disks, need a polkit rule from
-`contrib/`: step 8 of `config/system/README.md`.
+Switching them needs a udev rule, and mounting internal disks a polkit
+rule, both in `config/system/`: step 8 of `config/system/README.md`.
 
 ## Install
 
@@ -96,8 +96,9 @@ pkill -x kirei-bar; niri msg action spawn -- kirei-bar
 
 ## Release builds
 
-Each tagged release on GitHub carries a tarball of the binaries and the
-boot menu (`kirei-boot.efi`), with a `.sha256` beside it. They link
+Each tagged release on GitHub carries a tarball with `bin/kirei`, a
+`bin/kirei-<part>` link to it for every part, and the boot menu
+(`kirei-boot.efi`), with a `.sha256` beside it. They link
 nothing but the C library. `./install` builds from source and is the
 supported way in. The tarball is for looking, or for machines without a
 Rust toolchain.

@@ -18,12 +18,17 @@ kirei-auth try password | confirm | pin | passkey | show | authorize | service
 
 ### Two permissions worth granting
 
-`contrib/` has two polkit rules, installed by hand as root (step 8 of
-`config/system/README.md`):
+`config/system/` has two permission rules for the `wheel` group (and a
+third, the battery's charge limit: see [[Lock, Power and Sleep]]), installed by hand as
+root (step 8 of `config/system/README.md`). `config/system/check` says
+whether each is in place.
 
-- `90-kirei-power-profile.rules`: switching the platform profile without a
-  password (the control centre, the lock screen's low-power hold)
-- `50-kirei-udisks.rules`: mounting internal disks
+- `udev/90-kirei-power-profile.rules` (a **udev** rule): lets the group
+  write the platform profile, so the control centre, `kirei-ctl profile`
+  and the lock screen's low-power hold switch it without root
+- `polkit/50-kirei-udisks.rules` (a **polkit** rule): mounting internal
+  disks (a second drive, a Windows partition) without a password. Only
+  mounting: formatting and partitioning still need root.
 
 ## `kirei-keyring`: the session's keyring
 

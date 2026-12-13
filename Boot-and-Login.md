@@ -15,7 +15,7 @@ The steps, in order:
 5. **A boot splash** (Plymouth): the login screen's terraces while Linux starts.
 6. **A login screen**: greetd and kirei-greet, straight into niri.
 7. Optional: **the consoles in kirei's colours**, following the theme.
-8. Optional: **two polkit rules**: power profiles and internal disks.
+8. Optional: **three rules**: power profiles and the battery's 80 % charge limit (udev), and internal disks (polkit).
 
 ## `kirei-boot`: the boot menu
 

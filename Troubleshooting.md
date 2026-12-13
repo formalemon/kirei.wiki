@@ -84,8 +84,8 @@ alone won't show up: `systemctl status iwd bluetooth`.
 
 ## Power profiles do nothing
 
-Switching the platform profile needs the polkit rule in
-`contrib/90-kirei-power-profile.rules` (step 8 of
+Switching the platform profile needs the udev rule in
+`config/system/udev/90-kirei-power-profile.rules` (step 8 of
 `config/system/README.md`). Without it, `kirei-ctl profile set` is refused
 and the lock screen can't hold the low-power profile.
 
