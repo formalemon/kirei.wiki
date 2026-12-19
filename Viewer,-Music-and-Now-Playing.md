@@ -23,9 +23,15 @@ through ffmpeg.
 | `Right` / `Left`, two fingers sideways | next / previous |
 | `Home` / `End` | first / last |
 | `Space`, `k` | play or pause a video |
-| `Shift`+arrows | back or on 5 seconds |
+| `Shift`+`Left` / `Right` | skip back or on (5 seconds, unless you set another) |
+| `,` / `.` | one frame back or on |
+| `[` / `]` | slower or faster |
+| `Up` / `Down`, wheel | a video's volume |
 | `m` | sound on or off |
-| `+` / `-`, wheel | zoom |
+| `c` | captions on or off (asks for a file the first time) |
+| `C` | choose a captions file (`.srt`) |
+| `s` | the settings panel |
+| `+` / `-`, wheel | zoom a picture |
 | `0` / `1` | fit / every pixel |
 | `r` / `R` | turn right / left |
 | `i` | details |
@@ -36,6 +42,30 @@ through ffmpeg.
 | `f`, `F11` | full screen |
 | `?` | the keys |
 | `Esc`, `q` | close |
+
+### Settings
+
+The panel has two pages: **Player** (the speed on the controls opens it)
+and **Captions** (the **CC** button). With it open:
+
+| | |
+| --- | --- |
+| `Tab` | the other page |
+| `Up` / `Down` | another line |
+| `Left` / `Right` | change it |
+| `Enter` | press it (Show, Choose, Reset) |
+| `Esc`, `s` | close the panel |
+
+**Player** sets the volume, the speed (¼ to 2×, voices keep their pitch),
+how far a skip goes (1 to 30 seconds), and whether a video repeats; and
+steps a frame at a time. All but the steps are kept for every video, in
+`~/.local/state/kirei/viewer.toml`.
+
+**Captions** sets their position, size, colour, background (off to
+solid), edge (outline or shadow) and font (sans, serif or mono). On this page, drag
+the captions, or press `Shift`+arrows, to move them anywhere on the video.
+The look is kept for every video, in `~/.local/state/kirei/captions.toml`;
+the file chosen is kept until the viewer closes.
 
 ## Music: `kirei-listen`
 
