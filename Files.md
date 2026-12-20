@@ -68,7 +68,8 @@ rename only the one under the cursor.
 
 ## Git, GitHub and GitLab
 
-Files shows which repository a folder is in and its branch. Signed in to
+Files shows which repository a folder is in and its branch, and who
+commits there ([Git profiles](#git-profiles)). Signed in to
 **GitHub** or **GitLab** (gitlab.com or your own), it can clone your
 repositories, publish a folder as a new one, and be git's way in for push
 and pull.
@@ -85,6 +86,40 @@ identifier, not a secret:
   Device Flow* ticked.
 - **GitLab**: `<your GitLab>/-/user_settings/applications`, with the `api`
   scope and *Confidential* unticked.
+
+### Git profiles
+
+Git has no profiles, so Files keeps them as git's own config files, and
+git in a terminal uses them too. A profile is who commits (a name and an
+email) and which GitHub account pushes and pulls. **Settings → Git
+profiles** makes and changes them; under **Found in your repositories**
+it lists the identities your repositories already commit as, to make a
+profile of in one press.
+
+- **Folders**: give a profile folders, and every repository in them
+  commits as it, the ones there now and any made later.
+- **A new repository** (from a folder's menu) in a folder no profile has
+  asks which profile commits there: one of yours, the global identity,
+  or a name and email for that repository alone. **Commit as…** in the
+  branch menu asks the same, any time.
+- **Signs in as**: the account whose token git gets on push and pull.
+  The account you signed in to in Files answers when it's that one; any
+  other comes from the GitHub CLI (`gh auth login` for each account),
+  so two accounts on github.com each push their own repositories. This
+  needs *git pushes and pulls with it* on, under **Accounts**.
+
+How it's kept:
+
+| | |
+| --- | --- |
+| `~/.config/git/profiles/<name>.gitconfig` | the profile: `[user]`, and `credential.https://github.com.username` for the account |
+| `include.path` in a repository's `.git/config` | that repository takes a profile |
+| `includeIf "gitdir:<folder>/"` in your global git config | a profile's folders |
+
+Choosing a profile for a repository takes away its own `user.name` and
+`user.email`, and an empty credential helper that would stop git asking
+for a token. Deleting a profile sends its repositories back to the
+global identity.
 
 ## The file chooser for every app
 
