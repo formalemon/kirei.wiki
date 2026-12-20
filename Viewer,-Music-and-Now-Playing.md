@@ -25,7 +25,7 @@ through ffmpeg.
 | `Space`, `k` | play or pause a video |
 | `Shift`+`Left` / `Right` | skip back or on (5 seconds, unless you set another) |
 | `,` / `.` | one frame back or on |
-| `[` / `]` | slower or faster |
+| `[` / `]`, `<` / `>` | slower or faster |
 | `Up` / `Down`, wheel | a video's volume |
 | `m` | sound on or off |
 | `c` | captions on or off (asks for a file the first time) |
@@ -40,7 +40,7 @@ through ffmpeg.
 | `Delete` / `Ctrl+Z` | to the trash / put it back |
 | `e` | show it in Files |
 | `f`, `F11` | full screen |
-| `?` | the keys |
+| `?`, `F1` | the keys |
 | `Esc`, `q` | close |
 
 ### Settings

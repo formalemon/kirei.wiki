@@ -2,9 +2,10 @@
 
 **kirei** (綺麗, "beautiful, clean") is a whole desktop for **Arch Linux** and
 the **niri** compositor, built as one piece. The bar, notifications, control
-centre, launcher, lock screen, login screen, file manager, picture viewer,
-music player, screenshots and screen recording, and the configuration of
-everything around them all ship as **one program**, in one design language.
+centre, launcher, lock screen, login screen, file manager, picture and
+video viewer, music player, screenshots and screen recording, and the
+configuration of everything around them all ship as **one program**, in one
+design language.
 
 ![the whole desktop, Vapor Sunset, with the control centre open](https://raw.githubusercontent.com/formalemon/kirei/main/docs/desktop.png)
 
