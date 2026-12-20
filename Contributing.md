@@ -81,10 +81,15 @@ it ("Workspace tiles fan out from the current one"). One change per pull
 request, with a screenshot or a short recording for anything visible.
 `kirei-shot` makes both.
 
+Anything a person would notice also gets a line or two in
+[`CHANGELOG.md`](https://github.com/formalemon/kirei/blob/main/CHANGELOG.md),
+under **Unreleased**, in the same commit.
+
 ## Releases
 
-Bump `version` in the workspace `Cargo.toml`, then push a tag `vX.Y.Z`
-that matches it. The release workflow runs the tests first, then builds
+Move `CHANGELOG.md`'s **Unreleased** lines under a heading for the
+version and the date, bump `version` in the workspace `Cargo.toml`, then
+push a tag `vX.Y.Z` that matches it. The release workflow runs the tests first, then builds
 `kirei` and the boot menu on the oldest Ubuntu runner, so the binaries run
 on any newer glibc. `.github/pack` makes the tarball (`bin/kirei`, a
 `bin/kirei-<part>` link for every part, `kirei-boot.efi`, the README, the
